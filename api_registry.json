@@ -1,0 +1,28 @@
+{
+  "apis": [
+    {
+      "name": "get_cluster_list",
+      "description": "获取所有Kafka集群名称列表",
+      "url": "http://localhost:9000/api/clusters",
+      "method": "GET",
+      "parameters": {},
+      "is_mock": true,
+      "mock_response": "{\"clusters\": [\"prod-cluster\", \"staging-cluster\", \"dev-cluster\"]}"
+    },
+    {
+      "name": "get_cluster_nodes",
+      "description": "获取指定Kafka集群的在线节点列表，参数 cluster 为集群名称",
+      "url": "http://localhost:9000/api/kafka/nodes",
+      "method": "GET",
+      "parameters": {
+        "cluster": {
+          "type": "string",
+          "required": true,
+          "description": "集群名称，如 prod-cluster, staging-cluster, dev-cluster"
+        }
+      },
+      "is_mock": false,
+      "mock_response": ""
+    }
+  ]
+}
